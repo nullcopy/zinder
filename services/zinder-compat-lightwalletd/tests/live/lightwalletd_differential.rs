@@ -165,6 +165,18 @@ const fn deliberate(
     }
 }
 
+/// A [`deliberate`] difference only a chain without NU8 shows.
+const fn deliberate_before_nu8(
+    method: Method,
+    case: (&'static str, &'static [ExpectedDifference]),
+    contract: &'static str,
+) -> KnownDivergence {
+    KnownDivergence {
+        chain: DivergenceChain::BeforeNu8,
+        ..deliberate(method, case, contract)
+    }
+}
+
 const fn expect(
     path: &'static str,
     zinder: &'static str,
@@ -290,38 +302,33 @@ const KNOWN_DIVERGENCES: &[KnownDivergence] = &[
     ),
     // Before NU8 Zinder advertises pqCompactSupport false and refuses
     // PQ_TRANSPARENT with UNIMPLEMENTED; the reference advertises true.
-    gap(
+    deliberate_before_nu8(
         Method::GetLightdInfo,
         (
             "capability flags",
             &[expect("Reply.pq_compact_support", "false", "true")],
         ),
-        DivergenceChain::BeforeNu8,
-        1377,
+        "post-quantum-addresses",
     ),
-    gap(
+    deliberate_before_nu8(
         Method::GetBlockRange,
         ("pq transparent", &PQ_POOL_REFUSED),
-        DivergenceChain::BeforeNu8,
-        1377,
+        "post-quantum-addresses",
     ),
-    gap(
+    deliberate_before_nu8(
         Method::GetBlockRange,
         ("every pool", &PQ_POOL_REFUSED),
-        DivergenceChain::BeforeNu8,
-        1377,
+        "post-quantum-addresses",
     ),
-    gap(
+    deliberate_before_nu8(
         Method::GetMempoolTx,
         ("pq transparent", &PQ_POOL_REFUSED),
-        DivergenceChain::BeforeNu8,
-        1377,
+        "post-quantum-addresses",
     ),
-    gap(
+    deliberate_before_nu8(
         Method::GetMempoolTx,
         ("every pool", &PQ_POOL_REFUSED),
-        DivergenceChain::BeforeNu8,
-        1377,
+        "post-quantum-addresses",
     ),
     // Zinder reports Regtest as `test`, the Go-compatible chain name; the
     // reference reports `regtest`.

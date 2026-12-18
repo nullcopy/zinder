@@ -63,7 +63,7 @@ We found no equivalent pairing check or gateway test in the other releases’ do
 
 Check address lookups and compact scans separately. A wallet can scan blocks for payments without sending the server an address.
 
-- [Zinder](lightwalletd-compatibility.md#post-quantum-addresses) can include post-quantum inputs and outputs in both `light-wallet` and `wallet` when `pqCompactSupport` is true. For address lookups, use `wallet` on RocksDB and check `pqTransparentSupport`.
+- [Zinder](lightwalletd-compatibility.md#post-quantum-addresses) can include post-quantum inputs and outputs in both `light-wallet` and `wallet` when `pqCompactSupport` is true. For address lookups, use RocksDB and check `pqTransparentSupport`: `wallet` answers from its own index, and `light-wallet` forwards to a node that supports them.
 - [Zaino 0.12.0-pre.1](https://github.com/umbriel-sys/zaino/blob/zainod-0.12.0-pre.1/docs/rpc_api.md#nu8-v7-transactions-and-pq-transparent-coins) advertises both in its prerelease protocol.
 - [ztreamer v0.4.3-nu8](https://github.com/zcashlabs/ztreamer/blob/v0.4.3-nu8/crates/service/src/compact/mod.rs#L230) advertises lookups with a compatible backend. [Later source](https://github.com/zcashlabs/ztreamer/blob/121360607b4a5a15a5bfff57fd558a1f10d9a80e/README.md#protocol-compatibility) adds optional compact data. Neither is in v0.3.1.
 

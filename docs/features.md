@@ -21,7 +21,7 @@ On one RocksDB host, [choose a preset](runbooks/deploying.md#step-1-choose-a-pre
 | `wallet` (default) | Local transparent history and native wallet queries alongside lightwalletd. |
 | `explorer` | Everything in `wallet` plus [search and analytics](architecture/explorer-plane.md) and a [Cipherscan adapter](architecture/cipherscan-adapter.md). |
 
-For [post-quantum payments](reference/lightwalletd-compatibility.md#post-quantum-addresses), check `GetLightdInfo`. `light-wallet` and `wallet` can serve compact data when `pqCompactSupport` is true. Address lookups require `pqTransparentSupport` on a RocksDB wallet server.
+For [post-quantum payments](reference/lightwalletd-compatibility.md#post-quantum-addresses), check `GetLightdInfo`. `light-wallet` and `wallet` can serve compact data when `pqCompactSupport` is true. Address lookups require `pqTransparentSupport`.
 
 By default, Zinder fetches mined transactions from the node and verifies them. Choose `--full-blocks` before the first sync to [store them locally](runbooks/deploying.md#mainnet-disk). Changing this setting later requires a rebuild.
 
