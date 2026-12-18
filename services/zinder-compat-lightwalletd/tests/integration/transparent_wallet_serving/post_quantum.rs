@@ -751,25 +751,9 @@ async fn assert_post_quantum_unsupported(adapter: &WalletServingAdapter) -> Resu
         (UNSPENT_ADDRESS.to_owned(), Code::Unimplemented),
         (format!("{UNSPENT_ADDRESS}!"), Code::InvalidArgument),
     ] {
-        let utxos = adapter
-            .get_address_utxos(Request::new(lightwalletd::GetAddressUtxosArg {
-                addresses: vec![address.clone()],
-                ..Default::default()
-            }))
-            .await
-            .err();
-        let balance = adapter
-            .get_taddress_balance(Request::new(lightwalletd::AddressList {
-                addresses: vec![address.clone()],
-            }))
-            .await
-            .err();
-        let history = adapter
-            .get_taddress_transactions(Request::new(transparent_history_filter(address, 3, 3)))
-            .await
-            .err();
-        for refused in [utxos, balance, history] {
-            let refused = refused.ok_or_else(|| eyre!("served an unsupported address"))?;
+        for refused in
+            super::super::light_wallet::served_method_refusals(adapter.clone(), &address).await?
+        {
             assert_eq!(refused.code(), expected, "{refused:?}");
         }
     }

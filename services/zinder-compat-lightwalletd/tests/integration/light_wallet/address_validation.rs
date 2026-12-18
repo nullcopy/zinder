@@ -8,8 +8,9 @@ use tonic::{
 use tonic_types::StatusExt as _;
 use zebra_chain::{parameters::NetworkKind, transparent::Address};
 use zinder_proto::compat::lightwalletd::{
-    self, compact_tx_streamer_client::CompactTxStreamerClient,
-    compact_tx_streamer_server::CompactTxStreamer as _,
+    self,
+    compact_tx_streamer_client::CompactTxStreamerClient,
+    compact_tx_streamer_server::{CompactTxStreamer, CompactTxStreamerServer},
 };
 
 use super::{ADDRESS, Fixture};
@@ -187,6 +188,26 @@ async fn transparent_method_refusals(
         txids,
         transactions,
     ])
+}
+
+/// Serves `adapter` and calls every transparent address method with `address`.
+pub(in crate::integration) async fn served_method_refusals(
+    adapter: impl CompactTxStreamer,
+    address: &str,
+) -> Result<Vec<Status>> {
+    let listener = TcpListener::bind("127.0.0.1:0").await?;
+    let url = format!("http://{}", listener.local_addr()?);
+    let server = Server::builder()
+        .add_service(CompactTxStreamerServer::new(adapter))
+        .serve_with_incoming(TcpListenerStream::new(listener));
+    let calls = async {
+        let mut client = CompactTxStreamerClient::connect(url).await?;
+        transparent_method_refusals(&mut client, address).await
+    };
+    tokio::select! {
+        stopped = server => Err(eyre!("RPC server stopped: {stopped:?}")),
+        refusals = tokio::time::timeout(std::time::Duration::from_secs(20), calls) => refusals?,
+    }
 }
 
 /// An unscheduled indexed endpoint and a scheduled forwarding endpoint both

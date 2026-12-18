@@ -49,6 +49,8 @@ mod served_view;
 mod utxo_burst;
 mod utxo_transport;
 
+pub(super) use address_validation::served_method_refusals;
+
 const ADDRESS: &str = "tmDpFafuBHKGUYmuwLsrxWJrwcnSyzEEtYx";
 
 /// [`one_upgrade_per_height`] with the NU8 activation of the captured chain.
