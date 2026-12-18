@@ -60,7 +60,7 @@ If `grpcurl` cannot find `service.proto`, check your working directory. You can 
 
 Both hosts serve `CompactTxStreamer` over gRPC and [gRPC-Web](integration-surfaces.md#browser-wallets). They allow cross-origin gRPC-Web requests from any browser origin. Use HTTP/2 unless the host advertises HTTP/3 with `Alt-Svc`.
 
-The public servers offer lightwalletd only. For [post-quantum address lookups](lightwalletd-compatibility.md#post-quantum-addresses), use `wallet` on RocksDB. For native queries or an explorer, [run your own server](integration-surfaces.md#choose-a-protocol).
+The public servers offer lightwalletd only. For [post-quantum address lookups](lightwalletd-compatibility.md#post-quantum-addresses), run your own RocksDB server: `wallet`, or `light-wallet` with a node that supports them. For native queries or an explorer, [run your own server](integration-surfaces.md#choose-a-protocol).
 
 ## Client guidance
 
